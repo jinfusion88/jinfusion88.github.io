@@ -1,0 +1,224 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Email from '../components/Email.astro';
+
+const RESUME_URL = 'https://edu.jinfusion.dev/it102-semantic-html-resume/';
+const REPO_URL = 'https://github.com/jinfusion-edu/it102-semantic-html-resume';
+
+const roles = [
+  {
+    title: 'End User Support Technician',
+    org: 'Fidelity Investments',
+    place: 'Westlake, TX',
+    from: '2020-08',
+    fromLabel: 'Aug 2020',
+    toLabel: 'Present',
+    accent: 'text-rose-400',
+    points: [
+      'Interface with regional technical support teams and operations groups to carry customer requests and projects through to completion.',
+      'Work alongside technical and non-technical staff to route and resolve incoming requests.',
+      'Wrote and deployed support scripts used by teams across company regions.',
+    ],
+  },
+  {
+    title: 'Samsung Expert',
+    org: 'Best Buy',
+    place: 'Fort Worth, TX',
+    from: '2015-10',
+    fromLabel: 'Oct 2015',
+    toLabel: 'Aug 2020',
+    accent: 'text-amber-400',
+    points: [
+      'Maintained deep product knowledge across a fast-moving consumer technology line.',
+      'Translated complex technology into terms clients could actually act on.',
+      'Troubleshot a wide range of hardware and software situations.',
+      'Trained clients and staff on new equipment and systems.',
+    ],
+  },
+];
+
+const skills = [
+  { label: 'Languages', value: 'C, C++, PowerShell, Java', note: '8+ yrs' },
+  { label: 'Systems', value: 'Windows, Linux, macOS', note: '8+ yrs' },
+  { label: 'Productivity', value: 'Microsoft Office', note: '10+ yrs' },
+];
+---
+
+<Layout
+  title="jinfusion · résumé"
+  description="Résumé of John Bruner — support technician of 7+ years moving into software development."
+>
+  <main class="mx-auto max-w-3xl px-6 py-16">
+    <a
+      href="/"
+      class="font-mono text-sm text-zinc-500 transition-colors duration-300 hover:text-zinc-200"
+    >
+      ← cd ~/lobby
+    </a>
+
+    <!-- Header -->
+    <header class="mt-6">
+      <p class="font-mono text-sm leading-relaxed text-zinc-500">
+        <span class="text-rose-400">jinfusion@dev</span><span class="text-zinc-600">:~$</span> cat resume.md
+      </p>
+      <h1
+        class="mt-3 text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl"
+        transition:name="resume-heading"
+      >
+        John Bruner
+      </h1>
+      <p class="mt-2 font-mono text-sm uppercase tracking-[0.2em] text-zinc-500">
+        Software Developer
+      </p>
+      <p class="mt-4 max-w-xl text-lg leading-relaxed text-zinc-400">
+        Quality-oriented professional with 7+ years in troubleshooting, systems
+        configuration and end-user support — now moving into software
+        development.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-zinc-500">
+        <Email
+          user="brunerjohnpeter"
+          domain="gmail.com"
+          class="text-zinc-300 underline decoration-zinc-700 underline-offset-4 transition-colors duration-300 hover:text-zinc-100 hover:decoration-zinc-400"
+        />
+        <span>Fort Worth, TX</span>
+      </div>
+    </header>
+
+    <!-- Experience -->
+    <section class="mt-14" aria-labelledby="experience-heading">
+      <h2
+        id="experience-heading"
+        class="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500"
+      >
+        // experience
+      </h2>
+
+      <div class="mt-6 flex flex-col gap-5">
+        {
+          roles.map((r) => (
+            <article class="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-6 transition-all duration-300 hover:border-zinc-700 hover:bg-zinc-900/70">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 class:list={['font-mono text-lg font-semibold', r.accent]}>
+                  {r.title}
+                </h3>
+                <p class="font-mono text-[11px] uppercase tracking-widest text-zinc-600">
+                  <time datetime={r.from}>{r.fromLabel}</time> — {r.toLabel}
+                </p>
+              </div>
+
+              <p class="mt-1 text-sm text-zinc-400">
+                {r.org} · <span class="text-zinc-500">{r.place}</span>
+              </p>
+
+              <ul class="mt-4 flex flex-col gap-2">
+                {r.points.map((p) => (
+                  <li class="flex gap-3 text-sm leading-relaxed text-zinc-400">
+                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-700" aria-hidden="true" />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="mt-12" aria-labelledby="education-heading">
+      <h2
+        id="education-heading"
+        class="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500"
+      >
+        // education
+      </h2>
+
+      <article class="mt-6 rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h3 class="font-mono text-lg font-semibold text-sky-400">
+            St. Mary&rsquo;s University
+          </h3>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-zinc-600">
+            <time datetime="2015-03">Mar 2015</time>
+          </p>
+        </div>
+        <p class="mt-1 text-sm text-zinc-400">
+          San Antonio, TX
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+          Coursework toward a B.S. in Computer Science.
+        </p>
+      </article>
+    </section>
+
+    <!-- Skills -->
+    <section class="mt-12" aria-labelledby="skills-heading">
+      <h2
+        id="skills-heading"
+        class="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500"
+      >
+        // skills
+      </h2>
+
+      <dl class="mt-6 grid gap-px overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-800/60 sm:grid-cols-3">
+        {
+          skills.map((s) => (
+            <div class="bg-zinc-900/60 p-5">
+              <dt class="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
+                {s.label}
+              </dt>
+              <dd class="mt-2 text-sm leading-relaxed text-zinc-300">
+                {s.value}
+                <span class="mt-1 block font-mono text-[11px] text-zinc-600">{s.note}</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <!-- Full version -->
+    <section class="mt-12" aria-labelledby="full-heading">
+      <h2 id="full-heading" class="sr-only">Full résumé</h2>
+
+      <a
+        href={RESUME_URL}
+        class="group flex items-baseline gap-5 rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-600 hover:bg-zinc-900 hover:shadow-xl group-hover:shadow-rose-400/10"
+      >
+        <span class="font-mono text-xs text-zinc-600 transition-colors duration-300 group-hover:text-zinc-400">
+          [↗]
+        </span>
+        <span class="flex-1">
+          <span class="flex flex-wrap items-baseline gap-x-3">
+            <span class="font-mono text-sm text-rose-400">./resume --full</span>
+            <span class="text-lg font-semibold text-zinc-100 transition-colors duration-300 group-hover:text-white">
+              Standalone version
+            </span>
+          </span>
+          <span class="mt-1.5 block text-sm leading-relaxed text-zinc-400">
+            The printable semantic-HTML build — hand-written landmarks, WCAG 2.1
+            AA contrast, and a print stylesheet.
+          </span>
+        </span>
+        <span
+          class="font-mono text-zinc-600 transition-all duration-300 group-hover:translate-x-1 group-hover:text-zinc-200"
+          aria-hidden="true"
+        >
+          →
+        </span>
+      </a>
+
+      <p class="mt-6 font-mono text-xs text-zinc-600">
+        // source at <a
+          href={REPO_URL}
+          target="_blank"
+          rel="noopener"
+          class="text-zinc-400 transition-colors duration-300 hover:text-zinc-100"
+          >jinfusion-edu/it102-semantic-html-resume</a
+        >
+      </p>
+    </section>
+  </main>
+</Layout>
